@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Apps whose screen Margin never keeps: notes made over them get no screenshot, and the screen text is not kept.
+         A broad default of common Dutch, European and UK money, government, login and insurance apps. Every package name was checked
+         on its Google Play page (title matched) on 8 Dec 2026, not guessed. To add one: find the app on Google Play, take
+         the id= part of its address, and check the page shows the right app. -->
+    <string-array name="no_screenshot_packages">
+        <!-- Banks -->
+        <item>com.ing.mobile</item>
+        <item>nl.rabomobiel</item>
+        <item>com.abnamro.nl.mobile.payments</item>
+        <item>nl.devolksbank.asn.bankieren</item>
+        <item>nl.devolksbank.sns.bankieren</item>
+        <item>nl.devolksbank.regio.bankieren</item>
+        <item>com.bunq.android</item>
+        <item>bvm.bvmapp</item>
+        <item>com.triodos.bankingnl</item>
+        <item>com.revolut.revolut</item>
+        <item>de.number26.android</item>
+        <item>com.lloyds.mho</item>
+        <item>co.uk.getmondo</item>
+        <item>com.barclays.android.barclaysmobilebanking</item>
+        <item>uk.co.hsbc.hsbcukmobilebanking</item>
+        <item>com.starlingbank.android</item>
+        <item>com.db.pwcc.dbmobile</item>
+        <item>de.commerzbanking.mobil</item>
+        <!-- Credit cards, payments and transfers -->
+        <item>com.ics.nl.icscards</item>
+        <item>com.ics.nl.abnamrocreditcard</item>
+        <item>com.abnamro.nl.tikkie</item>
+        <item>com.paypal.android.p2pmobile</item>
+        <item>com.transferwise.android</item>
+        <item>com.google.android.apps.walletnfcrel</item>
+        <item>com.samsung.android.spay</item>
+        <!-- Investing and crypto -->
+        <item>nl.degiro.trader</item>
+        <item>mexem.app</item>
+        <item>com.masterworks</item>
+        <item>com.avuscapital.trading212</item>
+        <item>com.getbux.android.stocks</item>
+        <item>com.etoro.openbook</item>
+        <item>com.bitvavo.android</item>
+        <item>com.coinbase.android</item>
+        <item>com.binance.dev</item>
+        <item>atws.app</item>
+        <item>com.saxobank.investor</item>
+        <item>com.saxobank.go</item>
+        <item>lynxtrading.app</item>
+        <item>de.traderepublic.app</item>
+        <item>capital.scalable.droid</item>
+        <item>nl.meesman.app</item>
+        <item>nl.brandnewday</item>
+        <item>com.peaks</item>
+        <item>com.bitpanda.bitpanda</item>
+        <item>com.kraken.invest.app</item>
+        <!-- Splitting costs -->
+        <item>com.tribab.tricount.android</item>
+        <item>nl.wiebetaaltwat.webapp</item>
+        <item>com.Splitwise.SplitwiseMobile</item>
+        <!-- Government, ID and tax -->
+        <item>nl.rijksoverheid.digid.pub</item>
+        <item>nl.belastingdienst.btwalert</item>
+        <item>nl.belastingdienst.maa2019.pub</item>
+        <item>nl.belastingdienst.mkt.pub</item>
+        <!-- Authenticators and password managers -->
+        <item>com.azure.authenticator</item>
+        <item>com.google.android.apps.authenticator2</item>
+        <item>com.authy.authy</item>
+        <item>com.duosecurity.duomobile</item>
+        <item>com.okta.android.auth</item>
+        <item>com.beemdevelopment.aegis</item>
+        <item>org.fedorahosted.freeotp</item>
+        <item>com.x8bit.bitwarden</item>
+        <item>com.onepassword.android</item>
+        <item>com.lastpass.lpandroid</item>
+        <item>com.dashlane</item>
+        <item>proton.android.pass</item>
+        <item>com.kunzisoft.keepass.free</item>
+        <!-- Insurance and health insurance -->
+        <item>nl.ohra.android</item>
+        <item>nl.centraalbeheer.centraalbeheerapp</item>
+        <item>nl.achmea.zka.declaratie</item>
+        <item>nl.cz.app</item>
+        <item>nl.vgz.zorg</item>
+        <item>nl.menzis.android.declareren</item>
+    </string-array>
+</resources>

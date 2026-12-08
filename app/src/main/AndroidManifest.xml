@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Writing plain files into Documents/Margin, where the sync app sees them (PRD, Permissions). -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
+    <!-- Android 17: lets an assistant receive the on-screen content (normal permission, granted at install). -->
+    <uses-permission android:name="android.permission.READ_ASSIST_STRUCTURE_SCREEN_CONTENT" />
+    <!-- "Saved on phone, not yet in your folder" and the system-update reminder. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Dictation. Declared now so the checklist's button can ask; Margin never asks by itself. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Lets the checklist show Android's one-tap "stop optimising Margin's battery" dialog. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- So Margin can compare the phone's build after a restart (system-update reminder). -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- So Margin can show the name of the app you were reading in: makes every app with a launcher icon visible to it. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- Syncthing-Fork: the checklist checks that it is installed and its battery setting. -->
+        <package android:name="com.github.catfriend1.syncthingfork" />
+        <!-- The phone's speech service, for the English speech-model check (PRD, Permissions). -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:windowSoftInputMode="adjustResize"
+        android:theme="@style/Theme.Margin">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Share to Margin (14 Nov 2026): shows nothing; hands the shared link to the assistant session, which opens the
+             chat bar. The link joins the article Margin would pick, or starts a new one. -->
+        <activity
+            android:name=".capture.ShareActivity"
+            android:exported="true"
+            android:label="Margin"
+            android:theme="@android:style/Theme.NoDisplay"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!-- Compares the phone's build when it starts, for the system-update reminder. Android itself sends
+             this broadcast; other apps cannot reach a receiver that is not exported. -->
+        <receiver
+            android:name=".setup.BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- The assistant route (decided 13 Nov 2026) -->
+        <service
+            android:name=".capture.MarginAssistantService"
+            android:exported="true"
+            android:permission="android.permission.BIND_VOICE_INTERACTION">
+            <intent-filter>
+                <action android:name="android.service.voice.VoiceInteractionService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.voice_interaction"
+                android:resource="@xml/margin_interaction_service" />
+        </service>
+        <service
+            android:name=".capture.CaptureSessionService"
+            android:exported="true"
+            android:permission="android.permission.BIND_VOICE_INTERACTION" />
+        <service
+            android:name=".capture.PlaceholderRecognitionService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.speech.RecognitionService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.speech"
+                android:resource="@xml/margin_recognition_service" />
+        </service>
+    </application>
+</manifest>

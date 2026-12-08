@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tells Android which session and speech services belong to Margin's assistant.
+     The three usesAssist* switches are new in Android 17 and default to false: without them an assistant
+     targeting 37 receives no app, text or screenshot (seen on a test phone). -->
+<voice-interaction-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:sessionService="app.margin.capture.CaptureSessionService"
+    android:recognitionService="app.margin.capture.PlaceholderRecognitionService"
+    android:supportsAssist="true"
+    android:usesAssistData="true"
+    android:usesAssistScreenshots="true"
+    android:usesAssistStructureScreenContent="true"
+    android:supportsLaunchVoiceAssistFromKeyguard="false"
+    android:supportsLocalInteraction="false" />
